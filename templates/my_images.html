@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}My Images — Mako-Coders{% endblock %}
+{% block content %}
+<div class="images-page">
+    <h1>📤 My Images</h1>
+
+    <div class="upload-section">
+        <h2>Upload a New Image</h2>
+        <p>Allowed: PNG, JPG, GIF, WebP (max 5MB)</p>
+        <form id="uploadForm" enctype="multipart/form-data">
+            <input type="file" id="fileInput" name="file" accept="image/png,image/jpeg,image/gif,image/webp">
+            <button type="submit" class="btn btn-primary">📤 Upload</button>
+        </form>
+        <div id="uploadResult"></div>
+    </div>
+
+    {% if images %}
+    <div class="image-grid">
+        {% for img in images %}
+        <div class="image-card">
+            <img src="{{ url_for('static', filename='uploads/' + img.filename) }}" alt="{{ img.original_name }}">
+            <div class="image-info">
+                <p>{{ img.original_name }}</p>
+                <span class="badge badge-{{ img.file_type }}">{{ img.file_type|upper }}</span>
+                <span class="image-size">{{ (img.file_size / 1024)|round(1) }} KB</span>
+                <button onclick="deleteImage({{ img.id }})" class="btn btn-danger btn-small">Delete</button>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p>No images yet. Upload one above!</p>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+async function deleteImage(imageId) {
+    if (!confirm('Delete this image?')) return;
+    const formData = new FormData();
+    formData.append('image_id', imageId);
+    const resp = await fetch('/delete-image', { method: 'POST', body: formData });
+    const data = await resp.json();
+    if (data.status === 'ok') {
+        alert('Image deleted!');
+        location.reload();
+    }
+}
+
+document.getElementById('uploadForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const fileInput = document.getElementById('fileInput');
+    if (!fileInput.files[0]) { alert('Pick a file first!'); return; }
+    const formData = new FormData();
+    formData.append('file', fileInput.files[0]);
+    const resp = await fetch('/upload', { method: 'POST', body: formData });
+    const data = await resp.json();
+    const resultDiv = document.getElementById('uploadResult');
+    if (data.status === 'ok') {
+        resultDiv.innerHTML = '<p class="flash flash-success">Uploaded! Reloading...</p>';
+        setTimeout(() => location.reload(), 1000);
+    } else {
+        resultDiv.innerHTML = '<p class="flash flash-error">' + data.message + '</p>';
+    }
+});
+</script>
+{% endblock %}

@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Moderation Queue — Teacher{% endblock %}
+{% block content %}
+<div class="teacher-flags">
+    <h1>Moderation Queue</h1>
+    <a href="{{ url_for('teacher_dashboard') }}" class="btn btn-secondary">Back</a>
+
+    <h2>Pending Flags</h2>
+    {% if pending %}
+    <table class="teacher-table">
+        <thead>
+            <tr><th>Page</th><th>Flagged By</th><th>Reason</th><th>Date</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+            {% for flag in pending %}
+            <tr>
+                <td>{{ flag.page_title }}</td>
+                <td>{{ flag.flagged_by_username }}</td>
+                <td>{{ flag.reason }}</td>
+                <td>{{ flag.created_at[:10] }}</td>
+                <td>
+                    <button onclick="resolveFlag({{ flag.id }}, 'approved')" class="btn btn-success btn-small">Approve</button>
+                    <button onclick="resolveFlag({{ flag.id }}, 'removed')" class="btn btn-danger btn-small">Remove</button>
+                    <button onclick="resolveFlag({{ flag.id }}, 'dismissed')" class="btn btn-secondary btn-small">Dismiss</button>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>No pending flags. Everything looks good!</p>
+    {% endif %}
+
+    {% if resolved %}
+    <h2>Resolved Flags</h2>
+    <table class="teacher-table">
+        <thead>
+            <tr><th>Page</th><th>Flagged By</th><th>Reason</th><th>Status</th><th>Date</th></tr>
+        </thead>
+        <tbody>
+            {% for flag in resolved %}
+            <tr>
+                <td>{{ flag.page_title }}</td>
+                <td>{{ flag.flagged_by_username }}</td>
+                <td>{{ flag.reason }}</td>
+                <td>{{ flag.status }}</td>
+                <td>{{ flag.created_at[:10] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% endif %}
+</div>
+
+<script>
+async function resolveFlag(flagId, status) {
+    const formData = new FormData();
+    formData.append('status', status);
+    await fetch('/teacher/flags/' + flagId + '/resolve', { method: 'POST', body: formData });
+    location.reload();
+}
+</script>
+{% endblock %}

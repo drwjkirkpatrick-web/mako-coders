@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Image Moderation — Teacher{% endblock %}
+{% block content %}
+<div class="teacher-images">
+    <h1>All Student Images</h1>
+    <a href="{{ url_for('teacher_dashboard') }}" class="btn btn-secondary">Back</a>
+
+    {% if images %}
+    <div class="image-grid">
+        {% for img in images %}
+        <div class="image-card">
+            <img src="{{ url_for('static', filename='uploads/' + img.filename) }}" alt="{{ img.original_name }}">
+            <div class="image-info">
+                <p>{{ img.original_name }}</p>
+                <p>by {{ img.display_name }} (@{{ img.username }})</p>
+                <span class="badge badge-{{ img.file_type }}">{{ img.file_type|upper }}</span>
+                <button onclick="deleteImage({{ img.id }})" class="btn btn-danger btn-small">Delete</button>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p>No images uploaded yet.</p>
+    {% endif %}
+</div>
+
+<script>
+async function deleteImage(imageId) {
+    if (!confirm('Delete this image?')) return;
+    await fetch('/teacher/images/' + imageId + '/delete', { method: 'POST' });
+    location.reload();
+}
+</script>
+{% endblock %}

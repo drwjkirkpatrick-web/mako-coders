@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Friends — Mako-Coders{% endblock %}
+{% block content %}
+<div class="friends-page">
+    <h1>👥 My Friends</h1>
+
+    <!-- Pending requests -->
+    {% if requests %}
+    <div class="friend-requests">
+        <h2>🔔 Friend Requests ({{ requests|length }})</h2>
+        <ul class="friend-list">
+            {% for req in requests %}
+                <li class="friend-item">
+                    <span class="friend-name">{{ req.display_name }} (@{{ req.username }})</span>
+                    <a href="{{ url_for('accept_friend', friendship_id=req.id) }}" class="btn btn-success btn-small">✓ Accept</a>
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+    <!-- Current friends -->
+    <div class="current-friends">
+        <h2>✅ My Friends ({{ friends|length }})</h2>
+        {% if friends %}
+        <ul class="friend-list">
+            {% for friend in friends %}
+                <li class="friend-item">
+                    <span class="friend-name">{{ friend.display_name }} (@{{ friend.username }})</span>
+                    <a href="{{ url_for('view_profile', username=friend.username) }}" class="btn btn-secondary btn-small">👁️ View Page</a>
+                    {% set friendship = namespace(fid=None) %}
+                </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p>You don't have any friends yet. Add some below!</p>
+        {% endif %}
+    </div>
+
+    <!-- Add friends -->
+    <div class="add-friends">
+        <h2>➕ Add New Friends</h2>
+        {% if potential_friends %}
+        <ul class="friend-list">
+            {% for p in potential_friends %}
+                <li class="friend-item">
+                    <span class="friend-name">{{ p.display_name }} (@{{ p.username }})</span>
+                    <a href="{{ url_for('add_friend', user_id=p.id) }}" class="btn btn-primary btn-small">+ Add Friend</a>
+                </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p>Everyone is already your friend! 🎉</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

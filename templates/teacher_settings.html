@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Class Settings — Teacher{% endblock %}
+{% block content %}
+<div class="teacher-settings">
+    <h1>Class Settings</h1>
+    <a href="{{ url_for('teacher_dashboard') }}" class="btn btn-secondary">Back</a>
+
+    <form method="POST" action="{{ url_for('teacher_settings') }}">
+        <div class="form-group">
+            <label for="max_students">Max Students</label>
+            <input type="number" id="max_students" name="max_students"
+                   value="{{ settings.get('max_students', '100') }}" min="1" max="200">
+        </div>
+        <div class="form-group">
+            <label>
+                <input type="checkbox" name="allow_gifs"
+                       {{ 'checked' if settings.get('allow_gifs', 'true') == 'true' else '' }}>
+                Allow GIF uploads
+            </label>
+        </div>
+        <div class="form-group">
+            <label>
+                <input type="checkbox" name="allow_game_uploads"
+                       {{ 'checked' if settings.get('allow_game_uploads', 'true') == 'true' else '' }}>
+                Allow game uploads
+            </label>
+        </div>
+        <button type="submit" class="btn btn-primary">Save Settings</button>
+    </form>
+</div>
+{% endblock %}

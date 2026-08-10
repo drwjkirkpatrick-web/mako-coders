@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Teacher Dashboard — Mako-Coders{% endblock %}
+{% block content %}
+<div class="teacher-dashboard">
+    <h1>Teacher Dashboard</h1>
+
+    <div class="teacher-stats">
+        <div class="stat-card">
+            <h3>Students</h3>
+            <p class="stat-number">{{ students|length }}</p>
+            <a href="{{ url_for('teacher_students') }}" class="btn btn-secondary btn-small">Manage</a>
+        </div>
+        <div class="stat-card">
+            <h3>Pages</h3>
+            <p class="stat-number">{{ pages|length }}</p>
+        </div>
+        <div class="stat-card">
+            <h3>Pending Flags</h3>
+            <p class="stat-number">{{ flags|length }}</p>
+            <a href="{{ url_for('teacher_flags') }}" class="btn btn-secondary btn-small">Review</a>
+        </div>
+        <div class="stat-card">
+            <h3>Images</h3>
+            <p class="stat-number">{{ images|length }}</p>
+            <a href="{{ url_for('teacher_images') }}" class="btn btn-secondary btn-small">View</a>
+        </div>
+        <div class="stat-card">
+            <h3>Settings</h3>
+            <p class="stat-number">N/A</p>
+            <a href="{{ url_for('teacher_settings') }}" class="btn btn-secondary btn-small">Edit</a>
+        </div>
+    </div>
+
+    <div class="teacher-section">
+        <h2>All Student Pages</h2>
+        <table class="teacher-table">
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Author</th>
+                    <th>Type</th>
+                    <th>Published?</th>
+                    <th>Updated</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for page in pages %}
+                <tr>
+                    <td>{{ page.title }}</td>
+                    <td>{{ page.author_name }}</td>
+                    <td>{{ page.page_type }}</td>
+                    <td>{% if page.is_published %}Yes{% else %}No{% endif %}</td>
+                    <td>{{ page.updated_at[:10] }}</td>
+                    <td>
+                        <a href="{{ url_for('teacher_view_page', page_id=page.id) }}" class="btn btn-secondary btn-small">View</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

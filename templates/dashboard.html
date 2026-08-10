@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}My Dashboard — Mako-Coders{% endblock %}
+{% block content %}
+<div class="dashboard">
+    <h1>🏠 Welcome, {{ user.display_name }}!</h1>
+
+    <div class="dashboard-grid">
+        <!-- Profile section -->
+        <div class="dash-card">
+            <h2>✏️ My Profile Page</h2>
+            {% if profile_pages %}
+                <p>You have a profile page!</p>
+                <a href="{{ url_for('edit_profile') }}" class="btn btn-primary">Edit My Profile</a>
+                <a href="{{ url_for('preview_profile') }}" class="btn btn-secondary">Preview</a>
+            {% else %}
+                <p>You haven't started your profile yet.</p>
+                <a href="{{ url_for('edit_profile') }}" class="btn btn-primary">Start My Profile</a>
+            {% endif %}
+        </div>
+
+        <!-- Games section -->
+        <div class="dash-card">
+            <h2>🎮 My Games</h2>
+            <p>You have {{ game_pages|length }} game(s).</p>
+            <a href="{{ url_for('edit_game') }}" class="btn btn-primary">Make a New Game</a>
+            {% if game_pages %}
+                <ul class="game-list">
+                    {% for game in game_pages %}
+                        <li>
+                            <a href="{{ url_for('edit_game', page_id=game.id) }}">{{ game.title }}</a>
+                            {% if game.is_published %}
+                                <span class="badge badge-published">Published</span>
+                            {% else %}
+                                <span class="badge badge-draft">Draft</span>
+                            {% endif %}
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        </div>
+
+        <!-- Images section -->
+        <div class="dash-card">
+            <h2>📤 My Images</h2>
+            <p>You have {{ images|length }} image(s).</p>
+            <a href="{{ url_for('my_images') }}" class="btn btn-primary">View My Images</a>
+        </div>
+
+        <!-- Friends section -->
+        <div class="dash-card">
+            <h2>👥 My Friends</h2>
+            <p>You have {{ friends|length }} friend(s).</p>
+            {% if friend_requests %}
+                <p class="pending-requests">🔔 You have {{ friend_requests|length }} friend request(s)!</p>
+            {% endif %}
+            <a href="{{ url_for('friends') }}" class="btn btn-primary">Manage Friends</a>
+        </div>
+
+        <!-- Gallery section -->
+        <div class="dash-card">
+            <h2>🖼️ Friends' Pages</h2>
+            <p>See what your friends made!</p>
+            <a href="{{ url_for('gallery') }}" class="btn btn-secondary">View Gallery</a>
+            <a href="{{ url_for('games') }}" class="btn btn-secondary">Play Games</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

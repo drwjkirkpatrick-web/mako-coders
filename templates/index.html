@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Mako-Coders — Learn HTML!{% endblock %}
+{% block content %}
+<div class="hero">
+    <h1>🎮 Welcome to Mako-Coders!</h1>
+    <p class="hero-subtitle">Build your own HTML profile page and games. Share them with your friends!</p>
+    <div class="hero-buttons">
+        <a href="{{ url_for('login') }}" class="btn btn-primary btn-big">Login</a>
+        <a href="{{ url_for('register') }}" class="btn btn-secondary btn-big">Create Account</a>
+    </div>
+    <div class="hero-features">
+        <div class="feature-card">
+            <h3>✏️ Build Your Page</h3>
+            <p>Write HTML code and see it live!</p>
+        </div>
+        <div class="feature-card">
+            <h3>🎮 Make Games</h3>
+            <p>Create games with HTML and JavaScript!</p>
+        </div>
+        <div class="feature-card">
+            <h3>👥 Share with Friends</h3>
+            <p>Show your pages to your classmates!</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

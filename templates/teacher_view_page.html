@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}View Page — Teacher{% endblock %}
+{% block content %}
+<div class="teacher-view-page">
+    <div class="view-header">
+        <h1>{{ page.title }}</h1>
+        <p>by {{ page_user.display_name }} (@{{ page_user.username }})</p>
+        <a href="{{ url_for('teacher_dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+    </div>
+
+    <div class="teacher-actions">
+        {% if page.is_published %}
+        <button onclick="togglePublish({{ page.id }}, false)" class="btn btn-warning">Unpublish</button>
+        {% else %}
+        <button onclick="togglePublish({{ page.id }}, true)" class="btn btn-success">Publish</button>
+        {% endif %}
+        <button onclick="flagPage({{ page.id }})" class="btn btn-danger">Flag</button>
+        <button onclick="deletePage({{ page.id }})" class="btn btn-danger">Delete</button>
+    </div>
+
+    <div class="view-content">
+        <iframe srcdoc="{{ page.html_content|e }}" sandbox="allow-scripts allow-same-origin" class="view-frame"></iframe>
+    </div>
+</div>
+
+<script>
+async function togglePublish(pageId, publish) {
+    const url = publish ? '/teacher/page/' + pageId + '/publish' : '/teacher/page/' + pageId + '/unpublish';
+    await fetch(url, { method: 'POST' });
+    location.reload();
+}
+
+async function flagPage(pageId) {
+    const reason = prompt('Why are you flagging this page?');
+    if (reason === null) return;
+    const formData = new FormData();
+    formData.append('reason', reason);
+    await fetch('/teacher/page/' + pageId + '/flag', { method: 'POST', body: formData });
+    alert('Page flagged.');
+    location.href = '{{ url_for("teacher_dashboard") }}';
+}
+
+async function deletePage(pageId) {
+    if (!confirm('Delete this page? This cannot be undone.')) return;
+    await fetch('/teacher/page/' + pageId + '/delete', { method: 'POST' });
+    location.href = '{{ url_for("teacher_dashboard") }}';
+}
+</script>
+{% endblock %}

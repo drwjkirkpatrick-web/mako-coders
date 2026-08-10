@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}{{ page.title }} — by {{ page_user.display_name }}{% endblock %}
+{% block content %}
+<div class="view-page">
+    <div class="view-header">
+        <h1>{{ page.title }}</h1>
+        <p class="author">by {{ page_user.display_name }}</p>
+        {% if page_type == 'game' %}
+            <a href="{{ url_for('games') }}" class="btn btn-secondary">← Back to Games</a>
+        {% else %}
+            <a href="{{ url_for('gallery') }}" class="btn btn-secondary">← Back to Gallery</a>
+        {% endif %}
+    </div>
+    <div class="view-content">
+        <iframe srcdoc="{{ page.html_content|e }}" sandbox="allow-scripts allow-same-origin" class="view-frame"></iframe>
+    </div>
+</div>
+{% endblock %}

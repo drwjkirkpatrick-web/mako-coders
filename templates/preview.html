@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Preview — {{ page.title }}{% endblock %}
+{% block content %}
+<div class="preview-page">
+    <div class="preview-header">
+        <h1>🔍 Preview: {{ page.title }}</h1>
+        <a href="{{ url_for('edit_profile') }}" class="btn btn-secondary">← Back to Editor</a>
+    </div>
+    <div class="preview-full">
+        <iframe srcdoc="{{ page.html_content|e }}" sandbox="allow-scripts allow-same-origin" class="full-preview-frame"></iframe>
+    </div>
+</div>
+{% endblock %}

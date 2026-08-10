@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}{% if page_type == 'game' %}Games{% else %}Gallery{% endif %} — Mako-Coders{% endblock %}
+{% block content %}
+<div class="gallery-page">
+    <h1>{% if page_type == 'game' %}Friends' Games{% else %}Friends' Pages{% endif %}</h1>
+
+    <div class="gallery-tabs">
+        <a href="{{ url_for('gallery') }}" class="tab {% if page_type == 'profile' %}tab-active{% endif %}">Pages</a>
+        <a href="{{ url_for('games') }}" class="tab {% if page_type == 'game' %}tab-active{% endif %}">Games</a>
+    </div>
+
+    {% if pages %}
+        <div class="card-grid">
+            {% for page in pages %}
+                <div class="gallery-card">
+                    <h3>{{ page.title }}</h3>
+                    <p class="card-author">by {{ page.author_name }}</p>
+                    {% if page_type == 'game' %}
+                        <a href="{{ url_for('play_game', page_id=page.id) }}" class="btn btn-primary">Play</a>
+                    {% else %}
+                        <a href="{{ url_for('view_profile', username=page.author_username) }}" class="btn btn-primary">View</a>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <p>No {% if page_type == 'game' %}games{% else %}pages{% endif %} yet. Ask your friends to publish some!</p>
+            <a href="{{ url_for('friends') }}" class="btn btn-primary">Manage Friends</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

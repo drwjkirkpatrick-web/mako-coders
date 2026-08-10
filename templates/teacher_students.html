@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Student Management — Teacher{% endblock %}
+{% block content %}
+<div class="teacher-students">
+    <h1>Student Management</h1>
+    <a href="{{ url_for('teacher_dashboard') }}" class="btn btn-secondary">Back</a>
+
+    <table class="teacher-table">
+        <thead>
+            <tr>
+                <th>Username</th>
+                <th>Display Name</th>
+                <th>Profiles</th>
+                <th>Games</th>
+                <th>Images</th>
+                <th>Friends</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for s in students %}
+            <tr>
+                <td>@{{ s.user.username }}</td>
+                <td>{{ s.user.display_name }}</td>
+                <td>{{ s.profile_count }}</td>
+                <td>{{ s.game_count }}</td>
+                <td>{{ s.image_count }}</td>
+                <td>{{ s.friend_count }}</td>
+                <td>
+                    <button onclick="resetPassword({{ s.user.id }})" class="btn btn-warning btn-small">Reset Password</button>
+                    <button onclick="deleteStudent({{ s.user.id }})" class="btn btn-danger btn-small">Delete</button>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<script>
+async function resetPassword(userId) {
+    const newPass = prompt('Enter new password for this student:', 'newpass123');
+    if (!newPass) return;
+    const formData = new FormData();
+    formData.append('new_password', newPass);
+    const resp = await fetch('/teacher/students/' + userId + '/reset-password', { method: 'POST', body: formData });
+    const data = await resp.json();
+    alert(data.message);
+}
+
+async function deleteStudent(userId) {
+    if (!confirm('Delete this student AND all their pages and images? This cannot be undone.')) return;
+    await fetch('/teacher/students/' + userId + '/delete', { method: 'POST' });
+    location.reload();
+}
+</script>
+{% endblock %}
